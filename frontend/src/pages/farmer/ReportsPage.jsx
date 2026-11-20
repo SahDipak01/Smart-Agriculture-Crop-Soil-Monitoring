@@ -60,10 +60,24 @@ export default function ReportsPage() {
     fetchDossier(fId);
   };
 
-  const handleDownloadCsv = (type) => {
-    const token = localStorage.getItem('agri_token');
-    const url = `/api/v1/reports/export/${type}?farmId=${selectedFarmId}`;
-    window.open(url, '_blank');
+  const handleDownloadCsv = async (type) => {
+    try {
+      const response = await api.get(`/reports/export/${type}?farmId=${selectedFarmId}`, {
+        responseType: 'blob'
+      });
+      const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.setAttribute('download', `${type}_records_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (err) {
+      console.error('Failed to export CSV:', err);
+      alert('Failed to download CSV: ' + (err.response?.data?.message || err.message));
+    }
   };
 
   if (loading) return <LoadingSpinner message="Preparing export generators..." />;

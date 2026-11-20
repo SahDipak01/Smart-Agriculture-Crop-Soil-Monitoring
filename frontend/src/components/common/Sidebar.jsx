@@ -23,6 +23,7 @@ import {
   QrCode,
   ShieldAlert,
   FileText,
+  Landmark,
   X
 } from 'lucide-react';
 
@@ -44,6 +45,7 @@ export default function Sidebar({ isOpen, onClose }) {
     { to: '/farmer/recommendations', label: 'Advisories & Rules', icon: Lightbulb },
     { to: '/farmer/weather', label: 'Weather Forecast', icon: CloudSun },
     { to: '/farmer/reports', label: 'Reports & Export', icon: FileSpreadsheet },
+    { to: '/farmer/schemes', label: 'Government Schemes', icon: Landmark },
     { to: '/officer/regional-heatmap', label: 'Regional Heatmap', icon: ShieldAlert },
     { to: '/farmer/service-requests', label: 'Service Requests', icon: FileText },
     { to: '/officer/consultations', label: 'Officer Advisory', icon: MessageSquare }

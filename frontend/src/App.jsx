@@ -36,6 +36,7 @@ import HarvestBatchesPage from './pages/farmer/HarvestBatchesPage';
 import CropSuitabilityPage from './pages/farmer/CropSuitabilityPage';
 import ProducePassportPage from './pages/public/ProducePassportPage';
 import ServiceRequestsPage from './pages/farmer/ServiceRequestsPage';
+import GovernmentSchemesPage from './pages/farmer/GovernmentSchemesPage';
 
 // Officer Pages
 import OfficerDashboard from './pages/officer/OfficerDashboard';
@@ -279,6 +280,14 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={['FARMER', 'AGRICULTURAL_OFFICER', 'ADMIN']}>
             <ServiceRequestsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/farmer/schemes"
+        element={
+          <ProtectedRoute allowedRoles={['FARMER', 'AGRICULTURAL_OFFICER', 'ADMIN']}>
+            <GovernmentSchemesPage />
           </ProtectedRoute>
         }
       />

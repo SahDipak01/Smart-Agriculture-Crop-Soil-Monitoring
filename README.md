@@ -246,6 +246,10 @@ $$\text{Volume (Liters)} = \text{Gross Depth (mm)} \times \text{Cultivated Area 
 - `POST /officer/service-requests` - Submit soil test or damage survey request
 - `PUT /officer/service-requests/:id` - Officer resolution notes & diagnosis update
 
+### Government Schemes & Subsidies Explorer
+- `GET /schemes` - Central & State agricultural assistance programs with search & category filter
+- `POST /schemes/calculate-subsidy` - Landholding-calibrated subsidy calculation (PMKSY, PM-KISAN, SHC)
+
 ### Advanced Agricultural Intelligence & Economics
 - `POST /simulations/run` - Real-time What-If cultivation scenario simulation
 - `POST /simulations` - Save scenario to Farm Digital Twin
@@ -269,22 +273,30 @@ $$\text{Volume (Liters)} = \text{Gross Depth (mm)} \times \text{Cultivated Area 
 - Computes volumetric water savings (liters), electricity/diesel pumping savings (₹), and net profit gain.
 - Scientific citations: ICAR IARI package of practices, FAO 56, and Central Ground Water Board benchmarks.
 
-### 2. 📊 Farm-to-Market Economics & Mandi Intelligence
+### 2. 🏛️ Government Schemes & Subsidy Explorer (PMKSY, PM-KISAN, PMFBY)
+- Verified directory of 8 major Central & State schemes with full eligibility criteria, required documents, and official portals.
+- Dynamic Farm Subsidy Calculator calibrated to farmer's registered acreage (e.g. 55% PMKSY drip capital subsidy).
+- One-click closed-loop Extension Officer assistance requests directly creating trackable service tickets.
+
+### 3. 📊 Farm-to-Market Economics & Mandi Intelligence
 - Live Agmarknet APMC Mandi price ticker across Punjab, Karnataka, UP, and Maharashtra.
 - Full Cost of Cultivation accounting (Seeds, Fertilizer, Irrigation, Labor, Tractor Hire).
 - Dynamic Break-Even selling rate and interactive freight net in-hand realization calculator.
 
-### 3. 🛡️ Verifiable Digital Produce Passport (QR Traceability)
+### 4. 🛡️ Verifiable Digital Produce Passport (QR Traceability)
 - Post-harvest batch recording generating a unique, public, mobile-verifiable QR code (`/passport/:slug`).
 - Certifies farm origin coordinates, harvest date, laboratory soil health score, and FSSAI chemical residue safety compliance.
 
-### 4. 🎙️ Multilingual Vernacular Voice Farm Copilot
+### 5. 🎙️ Multilingual Vernacular Voice Farm Copilot
 - Client-side zero-dependency Web Speech integration supporting **Kannada (`kn-IN`), Hindi (`hi-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), and English (`en-IN`)**.
 - Natural language voice answers for soil fertility, irrigation timing, mandi rates, and crop comparisons with spoken vernacular feedback.
 
-### 5. 🛰️ Regional Geospatial Problem Heatmap & Service Requests
+### 6. 🛰️ Regional Geospatial Problem Heatmap & Service Requests
 - Clustered Leaflet map displaying active pest outbreaks, water stress zones, and soil degradation pockets.
 - Doorstep extension request workflow enabling farmers to book soil sample pickups or disaster damage surveys.
+
+### 7. 📱 Offline-Ready Progressive Web App (PWA)
+- Standard Web App Manifest (`manifest.json`) and service worker (`sw.js`) caching the application shell and static assets for seamless operation in low-bandwidth rural settings.
 
 ---
 

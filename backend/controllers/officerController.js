@@ -14,13 +14,16 @@ const { successResponse, errorResponse } = require('../utils/apiResponse');
 const getAssignedFarms = async (req, res, next) => {
   try {
     const officer = await AgriculturalOfficer.findOne({ user: req.user._id });
-    if (!officer) return errorResponse(res, 'Officer profile not found', 404);
 
     let farmFilter = {};
-    if (officer.assignedFarms?.length > 0) {
-      farmFilter._id = { $in: officer.assignedFarms };
-    } else if (officer.assignedDistrict) {
-      farmFilter['location.district'] = officer.assignedDistrict;
+    if (officer) {
+      if (officer.assignedFarms?.length > 0) {
+        farmFilter._id = { $in: officer.assignedFarms };
+      } else if (officer.assignedDistrict) {
+        farmFilter['location.district'] = officer.assignedDistrict;
+      }
+    } else if (req.user.role !== 'ADMIN') {
+      return successResponse(res, [], 'No officer profile assigned yet');
     }
 
     const farms = await Farm.find(farmFilter).populate('farmer', 'name email phone');
