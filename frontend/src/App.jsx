@@ -7,6 +7,7 @@ import Navbar from './components/common/Navbar';
 import Sidebar from './components/common/Sidebar';
 import BottomNav from './components/common/BottomNav';
 import QuickAddFAB from './components/common/QuickAddFAB';
+import VoiceFarmCopilot from './components/copilot/VoiceFarmCopilot';
 import LoadingSpinner from './components/common/LoadingSpinner';
 
 // Public Pages
@@ -41,6 +42,7 @@ import AssignedFarmsPage from './pages/officer/AssignedFarmsPage';
 import ReviewSoilTestsPage from './pages/officer/ReviewSoilTestsPage';
 import ReviewCropHealthPage from './pages/officer/ReviewCropHealthPage';
 import ConsultationHistoryPage from './pages/officer/ConsultationHistoryPage';
+import RegionalHeatmapPage from './pages/officer/RegionalHeatmapPage';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -85,6 +87,9 @@ const DashboardLayout = ({ children }) => {
 
       {/* Floating Action Button for Quick Activity Logging (Farmer Only) */}
       {isFarmer && <QuickAddFAB />}
+
+      {/* Multilingual Vernacular Voice Farm Copilot (Available across all screens) */}
+      <VoiceFarmCopilot />
 
       {/* Mobile Sticky Bottom Navigation */}
       <BottomNav />
@@ -305,6 +310,14 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={['AGRICULTURAL_OFFICER', 'FARMER', 'ADMIN']}>
             <ConsultationHistoryPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/officer/regional-heatmap"
+        element={
+          <ProtectedRoute allowedRoles={['AGRICULTURAL_OFFICER', 'FARMER', 'ADMIN']}>
+            <RegionalHeatmapPage />
           </ProtectedRoute>
         }
       />

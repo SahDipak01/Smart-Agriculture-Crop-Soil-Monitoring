@@ -222,11 +222,82 @@ const replyConsultation = async (req, res, next) => {
   }
 };
 
+/**
+ * Get Regional Agricultural Problem Heatmap (Pest, Drought, Soil Acidity)
+ */
+const getRegionalHeatmap = async (req, res, next) => {
+  try {
+    const CommunityIncident = require('../models/CommunityIncident');
+    const { incidentType, state, district, severity } = req.query;
+    const filter = {};
+
+    if (incidentType && incidentType !== 'ALL') filter.incidentType = incidentType;
+    if (state && state !== 'ALL') filter.state = new RegExp(state, 'i');
+    if (district && district !== 'ALL') filter.district = new RegExp(district, 'i');
+    if (severity && severity !== 'ALL') filter.severity = severity;
+
+    const incidents = await CommunityIncident.find(filter).sort({ severity: -1, createdAt: -1 });
+
+    const totalIncidents = incidents.length;
+    const criticalCount = incidents.filter(i => i.severity === 'CRITICAL').length;
+    const severeCount = incidents.filter(i => i.severity === 'SEVERE').length;
+
+    return successResponse(res, {
+      totalIncidents,
+      criticalCount,
+      severeCount,
+      incidents
+    }, 'Regional geospatial heatmap incidents retrieved successfully');
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * Report Community Incident (Farmer or Officer)
+ */
+const reportIncident = async (req, res, next) => {
+  try {
+    const CommunityIncident = require('../models/CommunityIncident');
+    const {
+      incidentType,
+      title,
+      affectedCrop,
+      district,
+      state,
+      approximateCoordinates,
+      severity,
+      officerAdvisory,
+      affectedAreaHectares
+    } = req.body;
+
+    const incident = await CommunityIncident.create({
+      incidentType,
+      title,
+      affectedCrop: affectedCrop || 'General',
+      district,
+      state,
+      approximateCoordinates: approximateCoordinates || { lat: 30.90, lng: 75.85 },
+      severity: severity || 'MODERATE',
+      verifiedByOfficer: req.user.role === 'AGRICULTURAL_OFFICER',
+      officerAdvisory: officerAdvisory || '',
+      affectedAreaHectares: affectedAreaHectares || 25,
+      provenance: req.user.role === 'AGRICULTURAL_OFFICER' ? '🛡️ Officer Certified' : '📝 Farmer Reported'
+    });
+
+    return successResponse(res, incident, 'Community agricultural incident logged successfully', 201);
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getAssignedFarms,
   getPendingReviews,
   verifySoilTest,
   getConsultations,
   createConsultation,
-  replyConsultation
+  replyConsultation,
+  getRegionalHeatmap,
+  reportIncident
 };

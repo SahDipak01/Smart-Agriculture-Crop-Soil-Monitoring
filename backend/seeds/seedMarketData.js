@@ -6,6 +6,7 @@
 const MandiPrice = require('../models/MandiPrice');
 const FarmExpense = require('../models/FarmExpense');
 const HarvestBatch = require('../models/HarvestBatch');
+const CommunityIncident = require('../models/CommunityIncident');
 const Farm = require('../models/Farm');
 const LandPlot = require('../models/LandPlot');
 const User = require('../models/User');
@@ -316,6 +317,120 @@ async function seedMarketData() {
           }
         }
       }
+    }
+
+    // Seed Regional Community Incidents for Geospatial Heatmap
+    const incidentCount = await CommunityIncident.countDocuments();
+    if (incidentCount === 0) {
+      const sampleIncidents = [
+        {
+          incidentType: 'PEST_OUTBREAK',
+          title: 'Yellow Rust Early Warning on Wheat Foliage',
+          affectedCrop: 'Wheat',
+          district: 'Ludhiana',
+          state: 'Punjab',
+          approximateCoordinates: { lat: 30.90, lng: 75.85 },
+          severity: 'MODERATE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Spray Propiconazole 25 EC @ 0.1% on foliage if yellow stripes appear on leaf blades.',
+          affectedAreaHectares: 120,
+          reportedCount: 4
+        },
+        {
+          incidentType: 'DROUGHT_WATER_STRESS',
+          title: 'Deep Groundwater Depletion & Water Stress Advisory',
+          affectedCrop: 'Rice / Wheat',
+          district: 'Bathinda',
+          state: 'Punjab',
+          approximateCoordinates: { lat: 30.21, lng: 74.95 },
+          severity: 'SEVERE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Transition to Drip or Furrow micro-irrigation; avoid continuous surface flooding.',
+          affectedAreaHectares: 350,
+          reportedCount: 12
+        },
+        {
+          incidentType: 'PEST_OUTBREAK',
+          title: 'Fall Armyworm (Spodoptera frugiperda) on Maize Canopy',
+          affectedCrop: 'Maize',
+          district: 'Dharwad',
+          state: 'Karnataka',
+          approximateCoordinates: { lat: 15.45, lng: 75.01 },
+          severity: 'SEVERE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Apply whorl application of Emamectin benzoate 5 SG @ 0.4 g/L during early vegetative stage.',
+          affectedAreaHectares: 85,
+          reportedCount: 7
+        },
+        {
+          incidentType: 'SOIL_DEGRADATION',
+          title: 'Subsoil Acidity & Boron Micronutrient Deficiency',
+          affectedCrop: 'Groundnut / Pulses',
+          district: 'Shivamogga',
+          state: 'Karnataka',
+          approximateCoordinates: { lat: 13.92, lng: 75.56 },
+          severity: 'MODERATE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Apply Agricultural Lime @ 250 kg/acre + Borax @ 4 kg/acre during land preparation.',
+          affectedAreaHectares: 210,
+          reportedCount: 5
+        },
+        {
+          incidentType: 'FUNGAL_BLIGHT',
+          title: 'White Rust and Downy Mildew Alert on Mustard',
+          affectedCrop: 'Mustard',
+          district: 'Aligarh',
+          state: 'Uttar Pradesh',
+          approximateCoordinates: { lat: 27.89, lng: 78.08 },
+          severity: 'MODERATE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Spray Metalaxyl 8% + Mancozeb 64% WP @ 2 g/L upon observing white pustules on leaf undersides.',
+          affectedAreaHectares: 95,
+          reportedCount: 3
+        },
+        {
+          incidentType: 'SOIL_DEGRADATION',
+          title: 'Sodic Soil Salinity Pocket (pH > 8.6)',
+          affectedCrop: 'General',
+          district: 'Bareilly',
+          state: 'Uttar Pradesh',
+          approximateCoordinates: { lat: 28.36, lng: 79.41 },
+          severity: 'SEVERE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Broadcast Agricultural Mineral Gypsum @ 500 kg/acre followed by surface leaching.',
+          affectedAreaHectares: 180,
+          reportedCount: 6
+        },
+        {
+          incidentType: 'PEST_OUTBREAK',
+          title: 'Pink Bollworm (Pectinophora gossypiella) Attack on Bolls',
+          affectedCrop: 'Cotton',
+          district: 'Nagpur',
+          state: 'Maharashtra',
+          approximateCoordinates: { lat: 21.14, lng: 79.08 },
+          severity: 'CRITICAL',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Install Pheromone traps @ 5/acre and apply Chlorpyrifos 20 EC @ 2 mL/L.',
+          affectedAreaHectares: 400,
+          reportedCount: 15
+        },
+        {
+          incidentType: 'FUNGAL_BLIGHT',
+          title: 'Purple Blotch (Alternaria porri) Alert on Onion Bulbs',
+          affectedCrop: 'Onion',
+          district: 'Nashik',
+          state: 'Maharashtra',
+          approximateCoordinates: { lat: 20.01, lng: 73.79 },
+          severity: 'MODERATE',
+          verifiedByOfficer: true,
+          officerAdvisory: 'Spray Mancozeb 75 WP @ 2.5 g/L with sticker during foggy or humid morning hours.',
+          affectedAreaHectares: 150,
+          reportedCount: 8
+        }
+      ];
+
+      await CommunityIncident.insertMany(sampleIncidents);
+      console.log(`[SEED] Inserted ${sampleIncidents.length} regional community incidents for geospatial heatmap.`);
     }
   } catch (err) {
     console.error('[SEED] Error seeding market data:', err.message);

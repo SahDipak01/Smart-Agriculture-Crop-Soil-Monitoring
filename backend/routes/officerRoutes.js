@@ -6,7 +6,9 @@ const {
   verifySoilTest,
   getConsultations,
   createConsultation,
-  replyConsultation
+  replyConsultation,
+  getRegionalHeatmap,
+  reportIncident
 } = require('../controllers/officerController');
 const { protect } = require('../middleware/auth');
 const { authorize } = require('../middleware/roleCheck');
@@ -21,5 +23,9 @@ router.put('/verify-soil/:soilTestId', protect, authorize(ROLES.AGRICULTURAL_OFF
 router.get('/consultations', protect, getConsultations);
 router.post('/consultations', protect, createConsultation);
 router.post('/consultations/:id/reply', protect, replyConsultation);
+
+// Regional Problem Heatmap (Accessible to both Farmers and Officers)
+router.get('/heatmap', protect, getRegionalHeatmap);
+router.post('/heatmap/incident', protect, reportIncident);
 
 module.exports = router;
