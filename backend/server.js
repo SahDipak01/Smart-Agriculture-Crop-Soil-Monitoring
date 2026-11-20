@@ -58,9 +58,10 @@ if (process.env.NODE_ENV === 'development') {
 // Request Rate Limiting
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 500, // Limit each IP to 500 requests per window
+  max: process.env.NODE_ENV === 'production' ? 1000 : 20000, // Relaxed limit for development and testing
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req) => process.env.NODE_ENV !== 'production' && (req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1'),
   message: {
     success: false,
     message: 'Too many requests from this IP address. Please try again after 15 minutes.'
