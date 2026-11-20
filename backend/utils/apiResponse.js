@@ -12,17 +12,21 @@ const successResponse = (res, data = null, message = 'Operation successful', sta
 };
 
 const paginatedResponse = (res, items = [], pagination = {}, message = 'Data retrieved successfully') => {
+  const total = pagination.total != null ? pagination.total : items.length;
+  const page = parseInt(pagination.page, 10) || 1;
+  const limit = parseInt(pagination.limit, 10) || (items.length || 1);
+  const totalPages = pagination.totalPages || Math.ceil(total / limit);
+
   return res.status(200).json({
     success: true,
     message,
-    data: {
-      items,
-      pagination: {
-        total: pagination.total || items.length,
-        page: parseInt(pagination.page, 10) || 1,
-        limit: parseInt(pagination.limit, 10) || items.length,
-        totalPages: pagination.totalPages || Math.ceil((pagination.total || items.length) / (pagination.limit || 1))
-      }
+    data: items,
+    items,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages
     },
     timestamp: new Date().toISOString()
   });

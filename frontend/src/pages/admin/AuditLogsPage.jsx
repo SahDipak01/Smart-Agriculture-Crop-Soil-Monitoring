@@ -32,8 +32,12 @@ const AuditLogsPage = () => {
         ...(actionFilter && { action: actionFilter })
       };
       const res = await apiClient.get('/admin/audit-logs', { params });
-      setLogs(res.data?.data || []);
-      setTotalCount(res.data?.pagination?.total || 0);
+      const rawData = res.data?.data;
+      const logList = Array.isArray(rawData)
+        ? rawData
+        : (rawData?.items || res.data?.items || []);
+      setLogs(logList);
+      setTotalCount(res.data?.pagination?.total ?? rawData?.pagination?.total ?? logList.length);
     } catch (err) {
       console.error('Failed to fetch audit logs:', err);
     } finally {
@@ -92,7 +96,8 @@ const AuditLogsPage = () => {
             description="No log entries matching the selected action filter."
           />
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold bg-gray-50/50">
@@ -156,8 +161,35 @@ const AuditLogsPage = () => {
               </tbody>
             </table>
           </div>
-        )}
-      </Card>
+
+          {totalCount > 25 && (
+            <div className="flex items-center justify-between px-3 py-3 border-t border-gray-100 text-xs">
+              <span className="text-gray-500 font-medium">
+                Showing {logs.length} of {totalCount} audit events (Page {page} of {Math.ceil(totalCount / 25)})
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  Previous
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page >= Math.ceil(totalCount / 25)}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </Card>
     </div>
   );
 };

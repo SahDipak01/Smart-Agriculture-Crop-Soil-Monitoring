@@ -84,7 +84,7 @@ const AdminDashboard = () => {
         </div>
         <div className="flex items-center gap-2">
           {pendingOfficerApprovals > 0 && (
-            <Link to="/admin/officer-approvals">
+            <Link to="/admin/officers">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold rounded-lg text-xs shadow-xs transition-colors">
                 <AlertTriangle className="w-4 h-4" />
                 {pendingOfficerApprovals} Pending Approval{pendingOfficerApprovals > 1 ? 's' : ''}
@@ -176,7 +176,7 @@ const AdminDashboard = () => {
                 <div className="text-[11px] text-gray-500">Suspend/Activate accounts</div>
               </Link>
               <Link
-                to="/admin/officer-approvals"
+                to="/admin/officers"
                 className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-200 transition-colors block text-left"
               >
                 <ShieldCheck className="w-5 h-5 text-emerald-600 mb-1" />

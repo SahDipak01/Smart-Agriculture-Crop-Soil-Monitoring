@@ -43,8 +43,12 @@ const UserManagementPage = () => {
         ...(statusFilter && { status: statusFilter })
       };
       const res = await apiClient.get('/admin/users', { params });
-      setUsers(res.data?.data || []);
-      setTotalCount(res.data?.pagination?.total || 0);
+      const rawData = res.data?.data;
+      const userList = Array.isArray(rawData)
+        ? rawData
+        : (rawData?.items || res.data?.items || []);
+      setUsers(userList);
+      setTotalCount(res.data?.pagination?.total ?? rawData?.pagination?.total ?? userList.length);
     } catch (err) {
       console.error('Failed to fetch users:', err);
     } finally {
@@ -171,7 +175,8 @@ const UserManagementPage = () => {
             description="No user records matched your current query parameters."
           />
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-gray-200 text-xs text-gray-500 uppercase tracking-wider font-semibold">
@@ -241,8 +246,35 @@ const UserManagementPage = () => {
               </tbody>
             </table>
           </div>
-        )}
-      </Card>
+
+          {totalCount > 15 && (
+            <div className="flex items-center justify-between px-3 py-3 border-t border-gray-100 text-xs">
+              <span className="text-gray-500 font-medium">
+                Showing {users.length} of {totalCount} users (Page {page} of {Math.ceil(totalCount / 15)})
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  Previous
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page >= Math.ceil(totalCount / 15)}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </Card>
 
       {/* Status Modification Modal */}
       {selectedUser && (
