@@ -22,7 +22,8 @@ import {
   TrendingUp,
   QrCode,
   ShieldAlert,
-  FileText
+  FileText,
+  X
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -86,7 +87,19 @@ export default function Sidebar({ isOpen, onClose }) {
         } flex flex-col justify-between overflow-y-auto`}
       >
         <div className="p-4 space-y-1">
-          <p className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="flex items-center justify-between px-3 py-1 lg:hidden">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              {isAdmin ? 'Administration' : isOfficer ? 'Extension Workspace' : 'Farming Navigation'}
+            </span>
+            <button
+              onClick={onClose}
+              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              aria-label="Close navigation"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <p className="hidden lg:block px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             {isAdmin ? 'Administration' : isOfficer ? 'Extension Workspace' : 'Farming Navigation'}
           </p>
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
 import {
   Mic,
   MicOff,
@@ -26,6 +27,7 @@ const SUPPORTED_LANGUAGES = [
 ];
 
 export default function VoiceFarmCopilot() {
+  const { isFarmer } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('en-IN');
   const [isListening, setIsListening] = useState(false);
@@ -230,10 +232,14 @@ export default function VoiceFarmCopilot() {
   return (
     <>
       {/* Floating Copilot Activation Orb Button */}
-      <div className="fixed bottom-20 right-5 z-40">
+      <div className={`fixed bottom-20 z-40 transition-all duration-200 ${
+        isFarmer 
+          ? 'left-4 sm:left-auto sm:right-24 sm:bottom-6' 
+          : 'right-4 sm:right-6 sm:bottom-6'
+      }`}>
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-3 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white/40"
+          className="group relative flex items-center gap-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white px-4 py-3 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white/40 cursor-pointer"
           title="KrishiSetu Vernacular Voice Copilot"
         >
           <div className="relative">
