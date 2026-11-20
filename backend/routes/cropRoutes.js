@@ -7,7 +7,8 @@ const {
   getCropCycleById,
   createCropCycle,
   updateGrowthStage,
-  recordHarvest
+  recordHarvest,
+  getCropSuitability
 } = require('../controllers/cropController');
 const { protect } = require('../middleware/auth');
 const { validate } = require('../middleware/validate');
@@ -20,6 +21,8 @@ const cropCycleValidation = [
 ];
 
 router.get('/catalog', protect, getCropCatalog);
+router.get('/suitability', protect, getCropSuitability);
+router.get('/suitability/plot/:plotId', protect, getCropSuitability);
 router.route('/cycles')
   .get(protect, getCropCycles)
   .post(protect, validate(cropCycleValidation), createCropCycle);

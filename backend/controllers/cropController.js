@@ -227,11 +227,51 @@ const recordHarvest = async (req, res, next) => {
   }
 };
 
+/**
+ * Smart Crop Decision Matrix - Evaluates ICAR suitability for a plot or manual parameters
+ */
+const getCropSuitability = async (req, res, next) => {
+  try {
+    const { evaluateCropSuitability } = require('../services/cropSuitabilityService');
+    const SoilTest = require('../models/SoilTest');
+
+    const plotId = req.params.plotId || req.query.plotId;
+    const targetSeason = req.query.season || 'RABI';
+    const irrigationMethod = req.query.irrigationMethod || 'FLOOD';
+    const waterAvailability = req.query.waterAvailability || 'ADEQUATE';
+
+    let plot = null;
+    let soilTest = null;
+
+    if (plotId) {
+      plot = await LandPlot.findById(plotId).populate('farm');
+      if (plot) {
+        soilTest = await SoilTest.findOne({
+          $or: [{ plot: plot._id }, { farm: plot.farm._id }]
+        }).sort({ testDate: -1 });
+      }
+    }
+
+    const evaluation = await evaluateCropSuitability({
+      soilTest,
+      plot,
+      targetSeason,
+      irrigationMethod,
+      waterAvailability
+    });
+
+    return successResponse(res, evaluation, 'Crop suitability decision matrix generated successfully');
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getCropCatalog,
   getCropCycles,
   getCropCycleById,
   createCropCycle,
   updateGrowthStage,
-  recordHarvest
+  recordHarvest,
+  getCropSuitability
 };

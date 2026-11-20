@@ -5,7 +5,9 @@
 
 const MandiPrice = require('../models/MandiPrice');
 const FarmExpense = require('../models/FarmExpense');
+const HarvestBatch = require('../models/HarvestBatch');
 const Farm = require('../models/Farm');
+const LandPlot = require('../models/LandPlot');
 const User = require('../models/User');
 
 const SEED_MANDI_PRICES = [
@@ -286,6 +288,32 @@ async function seedMarketData() {
 
           await FarmExpense.insertMany(sampleExpenses);
           console.log(`[SEED] Inserted ${sampleExpenses.length} initial farm expenses for Ramesh.`);
+
+          // Seed Sample Harvest Batch & QR Passport
+          const batchCount = await HarvestBatch.countDocuments();
+          if (batchCount === 0) {
+            const plot = await LandPlot.findOne({ farm: farm._id });
+            if (plot) {
+              await HarvestBatch.create({
+                batchIdentifier: 'BATCH-2026-WHT-042',
+                farm: farm._id,
+                plot: plot._id,
+                farmer: ramesh._id,
+                commodity: 'Wheat',
+                variety: 'Certified PBW-550',
+                harvestDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+                totalQuantityQuintals: 48.5,
+                produceGrade: 'GRADE_A_PREMIUM',
+                moisturePercentage: 11.8,
+                storageType: 'FARM_GODOWN',
+                qrCodeSlug: 'passport-punjab-wheat-2026',
+                soilHealthScoreAtHarvest: 88,
+                fertilizerComplianceStatus: 'ICAR_STCR_COMPLIANT',
+                chemicalResidueStatus: 'WITHIN_FSSAI_MRL_LIMITS'
+              });
+              console.log('[SEED] Inserted verifiable Harvest Batch & Produce Passport for Ramesh.');
+            }
+          }
         }
       }
     }

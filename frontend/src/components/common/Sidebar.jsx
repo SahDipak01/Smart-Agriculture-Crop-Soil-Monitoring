@@ -19,7 +19,8 @@ import {
   ShieldCheck,
   MessageSquare,
   Layers,
-  TrendingUp
+  TrendingUp,
+  QrCode
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -32,6 +33,8 @@ export default function Sidebar({ isOpen, onClose }) {
     { to: '/farmer/farms', label: 'Farms & Plots', icon: MapPin },
     { to: '/farmer/soil-tests', label: 'Soil Health Tests', icon: FlaskConical },
     { to: '/farmer/crops', label: 'Crops & Cycles', icon: Wheat },
+    { to: '/farmer/suitability', label: 'Crop Suitability Matrix', icon: Sparkles },
+    { to: '/farmer/harvest-batches', label: 'Produce Passports & QR', icon: QrCode },
     { to: '/farmer/irrigation', label: 'Irrigation Tracker', icon: Droplets },
     { to: '/farmer/fertilizer', label: 'Fertilizers & Nutrients', icon: Sparkles },
     { to: '/farmer/health', label: 'Crop Health Logs', icon: HeartPulse },

@@ -31,6 +31,9 @@ import ReportsPage from './pages/farmer/ReportsPage';
 import FarmerProfilePage from './pages/farmer/FarmerProfilePage';
 import DigitalTwinPage from './pages/farmer/DigitalTwinPage';
 import MarketEconomicsPage from './pages/farmer/MarketEconomicsPage';
+import HarvestBatchesPage from './pages/farmer/HarvestBatchesPage';
+import CropSuitabilityPage from './pages/farmer/CropSuitabilityPage';
+import ProducePassportPage from './pages/public/ProducePassportPage';
 
 // Officer Pages
 import OfficerDashboard from './pages/officer/OfficerDashboard';
@@ -124,6 +127,7 @@ function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/register/officer" element={<OfficerRegisterPage />} />
+      <Route path="/passport/:slug" element={<ProducePassportPage />} />
 
       {/* Farmer Module */}
       <Route
@@ -243,6 +247,22 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={['FARMER']}>
             <MarketEconomicsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/farmer/suitability"
+        element={
+          <ProtectedRoute allowedRoles={['FARMER']}>
+            <CropSuitabilityPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/farmer/harvest-batches"
+        element={
+          <ProtectedRoute allowedRoles={['FARMER']}>
+            <HarvestBatchesPage />
           </ProtectedRoute>
         }
       />
