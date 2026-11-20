@@ -17,7 +17,9 @@ import {
   ClipboardList,
   Users,
   ShieldCheck,
-  MessageSquare
+  MessageSquare,
+  Layers,
+  TrendingUp
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -25,6 +27,8 @@ export default function Sidebar({ isOpen, onClose }) {
 
   const farmerNav = [
     { to: '/farmer/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/farmer/digital-twin', label: 'Farm Digital Twin', icon: Layers },
+    { to: '/farmer/market-economics', label: 'Mandi & Economics', icon: TrendingUp },
     { to: '/farmer/farms', label: 'Farms & Plots', icon: MapPin },
     { to: '/farmer/soil-tests', label: 'Soil Health Tests', icon: FlaskConical },
     { to: '/farmer/crops', label: 'Crops & Cycles', icon: Wheat },

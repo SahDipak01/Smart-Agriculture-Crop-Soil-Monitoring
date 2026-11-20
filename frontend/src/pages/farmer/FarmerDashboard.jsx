@@ -20,7 +20,9 @@ import {
   Lightbulb,
   HeartPulse,
   Plus,
-  ArrowRight
+  ArrowRight,
+  Layers,
+  TrendingUp
 } from 'lucide-react';
 
 export default function FarmerDashboard() {
@@ -164,6 +166,53 @@ export default function FarmerDashboard() {
           icon={Lightbulb}
           color="purple"
         />
+      </div>
+
+      {/* Advanced Agricultural Intelligence Spotlight */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Link
+          to="/farmer/digital-twin"
+          className="group bg-gradient-to-br from-emerald-900 to-teal-950 text-white rounded-2xl p-5 shadow-sm border border-emerald-800/40 hover:shadow-md transition-all flex items-center justify-between"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="p-2 bg-emerald-500/20 text-emerald-300 rounded-xl border border-emerald-400/30">
+                <Layers className="w-5 h-5" />
+              </span>
+              <h3 className="font-bold text-base text-white group-hover:text-emerald-200 transition-colors">
+                Farm Digital Twin & Simulator
+              </h3>
+            </div>
+            <p className="text-xs text-emerald-100/80 max-w-sm">
+              Simulate switching crops (Wheat vs Mustard), calculate Drip irrigation water savings, and model profit margins before planting.
+            </p>
+          </div>
+          <div className="p-2.5 rounded-xl bg-white/10 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-all shrink-0">
+            <ArrowRight className="w-5 h-5" />
+          </div>
+        </Link>
+
+        <Link
+          to="/farmer/market-economics"
+          className="group bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-sm border border-indigo-900/40 hover:shadow-md transition-all flex items-center justify-between"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="p-2 bg-indigo-500/20 text-indigo-300 rounded-xl border border-indigo-400/30">
+                <TrendingUp className="w-5 h-5" />
+              </span>
+              <h3 className="font-bold text-base text-white group-hover:text-indigo-200 transition-colors">
+                Mandi Rates & Cost Economics
+              </h3>
+            </div>
+            <p className="text-xs text-indigo-100/80 max-w-sm">
+              Live Agmarknet APMC Mandi benchmark prices, farm cultivation expense accounting, and break-even selling price calculator.
+            </p>
+          </div>
+          <div className="p-2.5 rounded-xl bg-white/10 group-hover:bg-indigo-400 group-hover:text-slate-950 transition-all shrink-0">
+            <ArrowRight className="w-5 h-5" />
+          </div>
+        </Link>
       </div>
 
       {/* Real-Time Agrometeorological Weather Widget */}

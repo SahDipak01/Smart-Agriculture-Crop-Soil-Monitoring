@@ -29,6 +29,8 @@ import RecommendationsPage from './pages/farmer/RecommendationsPage';
 import WeatherPage from './pages/farmer/WeatherPage';
 import ReportsPage from './pages/farmer/ReportsPage';
 import FarmerProfilePage from './pages/farmer/FarmerProfilePage';
+import DigitalTwinPage from './pages/farmer/DigitalTwinPage';
+import MarketEconomicsPage from './pages/farmer/MarketEconomicsPage';
 
 // Officer Pages
 import OfficerDashboard from './pages/officer/OfficerDashboard';
@@ -225,6 +227,22 @@ function App() {
         element={
           <ProtectedRoute allowedRoles={['FARMER']}>
             <FarmerProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/farmer/digital-twin"
+        element={
+          <ProtectedRoute allowedRoles={['FARMER']}>
+            <DigitalTwinPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/farmer/market-economics"
+        element={
+          <ProtectedRoute allowedRoles={['FARMER']}>
+            <MarketEconomicsPage />
           </ProtectedRoute>
         }
       />

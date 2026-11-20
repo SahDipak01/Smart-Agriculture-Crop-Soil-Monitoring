@@ -15,6 +15,8 @@ const reportRoutes = require('./reportRoutes');
 const notificationRoutes = require('./notificationRoutes');
 const officerRoutes = require('./officerRoutes');
 const adminRoutes = require('./adminRoutes');
+const simulationRoutes = require('./simulationRoutes');
+const marketRoutes = require('./marketRoutes');
 
 // Public Health check endpoint
 router.get('/health', (req, res) => {
@@ -40,5 +42,7 @@ router.use('/reports', reportRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/officer', officerRoutes);
 router.use('/admin', adminRoutes);
+router.use('/simulations', simulationRoutes);
+router.use('/market', marketRoutes);
 
 module.exports = router;

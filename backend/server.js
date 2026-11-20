@@ -8,7 +8,9 @@ const rateLimit = require('express-rate-limit');
 
 const { connectDB } = require('./config/db');
 const User = require('./models/User');
+const MandiPrice = require('./models/MandiPrice');
 const seedDatabase = require('./seeds/seedData');
+const { seedMarketData } = require('./seeds/seedMarketData');
 const routes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -103,6 +105,12 @@ const startServer = async () => {
     if (existingUsers === 0) {
       console.log('[Server] Unpopulated database detected. Auto-seeding reference standards and demo accounts...');
       await seedDatabase(false);
+    } else {
+      const existingMandi = await MandiPrice.countDocuments();
+      if (existingMandi === 0) {
+        console.log('[Server] Seeding benchmark Mandi prices & economic records...');
+        await seedMarketData();
+      }
     }
 
     const server = app.listen(PORT, () => {

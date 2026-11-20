@@ -18,6 +18,10 @@ const Recommendation = require('../models/Recommendation');
 const Notification = require('../models/Notification');
 const AgriculturalReferenceData = require('../models/AgriculturalReferenceData');
 const AuditLog = require('../models/AuditLog');
+const WhatIfSimulation = require('../models/WhatIfSimulation');
+const MandiPrice = require('../models/MandiPrice');
+const FarmExpense = require('../models/FarmExpense');
+const { seedMarketData } = require('./seedMarketData');
 
 const { ROLES, USER_STATUS, SOIL_THRESHOLDS, FERTILIZER_DATABASE } = require('../config/constants');
 const soilAnalysisService = require('../services/soilAnalysisService');
@@ -45,7 +49,10 @@ const seedDatabase = async (shouldExit = true) => {
       Recommendation.deleteMany({}),
       Notification.deleteMany({}),
       AgriculturalReferenceData.deleteMany({}),
-      AuditLog.deleteMany({})
+      AuditLog.deleteMany({}),
+      WhatIfSimulation.deleteMany({}),
+      MandiPrice.deleteMany({}),
+      FarmExpense.deleteMany({})
     ]);
 
     console.log('[Seed] 1. Seeding ICAR Agricultural Reference Standards...');
@@ -591,6 +598,9 @@ const seedDatabase = async (shouldExit = true) => {
         details: { officerName: officerUser.name, employeeId: officerProfile.employeeId }
       }
     ]);
+
+    console.log('[Seed] 10. Seeding Agmarknet Mandi Prices & Farm Economic Ledger...');
+    await seedMarketData();
 
     console.log('=======================================================');
     console.log(' ✅ DATABASE SEEDING COMPLETED SUCCESSFULLY!');
