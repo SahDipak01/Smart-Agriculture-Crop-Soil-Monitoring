@@ -1,4 +1,5 @@
 const AgriculturalOfficer = require('../models/AgriculturalOfficer');
+const User = require('../models/User');
 const Farm = require('../models/Farm');
 const SoilTest = require('../models/SoilTest');
 const CropHealthRecord = require('../models/CropHealthRecord');
@@ -436,5 +437,4 @@ module.exports = {
   createServiceRequest,
   getServiceRequests,
   updateServiceRequest
-};
 };
