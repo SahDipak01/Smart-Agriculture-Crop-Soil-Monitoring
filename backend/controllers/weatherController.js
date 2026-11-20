@@ -13,8 +13,8 @@ const getWeather = async (req, res, next) => {
     if (farmId) {
       const farm = await Farm.findById(farmId);
       if (farm && farm.location?.coordinates) {
-        lat = farm.location.coordinates.lat;
-        lng = farm.location.coordinates.lng;
+        lat = farm.location.coordinates.lat ?? farm.location.coordinates.latitude;
+        lng = farm.location.coordinates.lng ?? farm.location.coordinates.longitude;
       }
     }
 

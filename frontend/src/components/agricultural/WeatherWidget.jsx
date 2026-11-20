@@ -43,7 +43,7 @@ export default function WeatherWidget({ coordinates, farmId }) {
     };
 
     fetchWeather();
-  }, [coordinates, farmId]);
+  }, [coordinates?.lat, coordinates?.lng, farmId]);
 
   if (loading) {
     return <LoadingSpinner message="Fetching meteorological advisory..." />;

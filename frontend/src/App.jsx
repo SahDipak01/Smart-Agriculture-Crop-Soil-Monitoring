@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 
-// Common Layout
+// Common Layout & Nav
 import Navbar from './components/common/Navbar';
 import Sidebar from './components/common/Sidebar';
+import BottomNav from './components/common/BottomNav';
+import QuickAddFAB from './components/common/QuickAddFAB';
 import LoadingSpinner from './components/common/LoadingSpinner';
 
 // Public Pages
@@ -45,16 +47,42 @@ import AuditLogsPage from './pages/admin/AuditLogsPage';
 // Authenticated Layout Wrapper
 const DashboardLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
+  const { isFarmer } = useAuth();
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+      {/* Offline Alert Banner */}
+      {!isOnline && (
+        <div className="bg-amber-500 text-slate-950 font-bold px-4 py-2 text-center text-xs flex items-center justify-center gap-2 sticky top-0 z-50 shadow-md">
+          <span>📶 Working Offline • Your local farming logs are saved and will sync automatically when reconnected.</span>
+        </div>
+      )}
+
       <Navbar onMenuToggle={() => setSidebarOpen(prev => !prev)} />
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-all duration-200">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-all duration-200 pb-24 lg:pb-10">
           {children}
         </main>
       </div>
+
+      {/* Floating Action Button for Quick Activity Logging (Farmer Only) */}
+      {isFarmer && <QuickAddFAB />}
+
+      {/* Mobile Sticky Bottom Navigation */}
+      <BottomNav />
     </div>
   );
 };

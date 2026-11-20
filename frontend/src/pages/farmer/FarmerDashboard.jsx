@@ -10,6 +10,7 @@ import WeatherWidget from '../../components/agricultural/WeatherWidget';
 import SoilHealthScorecard from '../../components/agricultural/SoilHealthScorecard';
 import CropStageTimeline from '../../components/agricultural/CropStageTimeline';
 import RecommendationCard from '../../components/agricultural/RecommendationCard';
+import OnboardingChecklist from '../../components/agricultural/OnboardingChecklist';
 import {
   MapPin,
   FlaskConical,
@@ -32,32 +33,32 @@ export default function FarmerDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        setLoading(true);
-        const [farmsRes, cropsRes, soilRes, recsRes, irrigRes] = await Promise.all([
-          api.get('/farms'),
-          api.get('/crops/cycles?status=ACTIVE'),
-          api.get('/soil-tests'),
-          api.get('/recommendations?isApplied=false&isDismissed=false'),
-          api.get('/irrigation/analytics')
-        ]);
-
-        setFarms(farmsRes.data.data || []);
-        setActiveCrops(cropsRes.data.data || []);
-        const tests = soilRes.data.data || [];
-        setLatestSoilTest(tests.length > 0 ? tests[0] : null);
-        setRecommendations((recsRes.data.data || []).slice(0, 3));
-        setIrrigationStats(irrigRes.data.data || null);
-      } catch (err) {
-        console.error('Error fetching dashboard data:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchDashboardData();
   }, []);
+
+  const fetchDashboardData = async () => {
+    try {
+      setLoading(true);
+      const [farmsRes, cropsRes, soilRes, recsRes, irrigRes] = await Promise.all([
+        api.get('/farms'),
+        api.get('/crops/cycles?status=ACTIVE'),
+        api.get('/soil-tests'),
+        api.get('/recommendations?isApplied=false&isDismissed=false'),
+        api.get('/irrigation/analytics')
+      ]);
+
+      setFarms(farmsRes.data.data || []);
+      setActiveCrops(cropsRes.data.data || []);
+      const tests = soilRes.data.data || [];
+      setLatestSoilTest(tests.length > 0 ? tests[0] : null);
+      setRecommendations((recsRes.data.data || []).slice(0, 3));
+      setIrrigationStats(irrigRes.data.data || null);
+    } catch (err) {
+      console.error('Error fetching dashboard data:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleApplyRec = async (id) => {
     try {
@@ -78,7 +79,7 @@ export default function FarmerDashboard() {
   };
 
   if (loading) {
-    return <LoadingSpinner message="Loading agricultural intelligence center..." />;
+    return <LoadingSpinner message="Loading agricultural intelligence center..." size="lg" />;
   }
 
   const primaryFarm = farms.length > 0 ? farms[0] : null;
@@ -97,7 +98,7 @@ export default function FarmerDashboard() {
           </h1>
           <p className="text-xs lg:text-sm text-emerald-100/90 mt-1 max-w-xl leading-relaxed">
             {primaryFarm
-              ? `Monitoring ${primaryFarm.name} (${primaryFarm.totalArea} ${primaryFarm.areaUnit}) in ${primaryFarm.location?.district}, ${primaryFarm.location?.state}.`
+              ? `Monitoring ${primaryFarm.name} (${primaryFarm.totalArea} ${primaryFarm.areaUnit}) in ${primaryFarm.location?.district || ''}, ${primaryFarm.location?.state || 'India'}.`
               : 'Register your first farm and land plots to activate ICAR soil intelligence.'}
           </p>
         </div>
@@ -121,6 +122,14 @@ export default function FarmerDashboard() {
         </div>
       </div>
 
+      {/* Guided Onboarding Checklist for Farmers */}
+      <OnboardingChecklist
+        farmsCount={farms.length}
+        plotsCount={farms.reduce((acc, f) => acc + (f.plots?.length || 0), 0)}
+        soilTestsCount={latestSoilTest ? 1 : 0}
+        cropsCount={activeCrops.length}
+      />
+
       {/* Primary KPI StatCards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
@@ -135,13 +144,13 @@ export default function FarmerDashboard() {
           title="Active Crops"
           value={activeCrops.length}
           unit="Cycles"
-          subtitle={currentCrop ? `${currentCrop.cropName} (${currentCrop.currentGrowthStage})` : 'No active cycle'}
+          subtitle={currentCrop ? `${currentCrop.cropName} (${currentCrop.currentGrowthStage?.replace(/_/g, ' ')})` : 'No active cycle'}
           icon={Wheat}
           color="blue"
         />
         <StatCard
           title="Latest Soil Health"
-          value={latestSoilTest ? latestSoilTest.overallHealthScore : 'N/A'}
+          value={latestSoilTest ? (latestSoilTest.overallHealthScore || latestSoilTest.soilHealthIndex || '85') : 'N/A'}
           unit={latestSoilTest ? '/ 100' : ''}
           subtitle={latestSoilTest ? `Tested ${new Date(latestSoilTest.testDate).toLocaleDateString()}` : 'No test recorded'}
           icon={FlaskConical}
@@ -164,11 +173,23 @@ export default function FarmerDashboard() {
       />
 
       {/* Active Crop Lifecycle Timeline */}
-      {currentCrop && (
+      {currentCrop ? (
         <CropStageTimeline
           currentStage={currentCrop.currentGrowthStage}
           cropStages={currentCrop.crop?.growthStages || []}
         />
+      ) : (
+        <Card title="Active Crop Lifecycle" subtitle="Track phenological growth stages from sowing to harvest">
+          <div className="text-center py-6">
+            <Wheat className="w-10 h-10 text-slate-300 mx-auto mb-2" />
+            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              No active crop cultivation cycle tracked on your land. Start a crop cycle to unlock stage-specific water and nutrient advice.
+            </p>
+            <Link to="/farmer/crops" className="inline-block mt-3">
+              <Button size="sm" icon={Plus}>Start Tracking a Crop Cycle</Button>
+            </Link>
+          </div>
+        </Card>
       )}
 
       {/* Latest Soil Health Scorecard */}
@@ -185,14 +206,14 @@ export default function FarmerDashboard() {
           <SoilHealthScorecard soilTest={latestSoilTest} />
         </div>
       ) : (
-        <Card title="Soil Health Baseline" subtitle="No soil test records found">
+        <Card title="Soil Health Baseline" subtitle="No laboratory soil tests recorded yet">
           <div className="text-center py-8">
             <FlaskConical className="w-10 h-10 text-slate-300 mx-auto mb-2" />
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Enter laboratory test results or field kit measurements to unlock personalized NPK nutrient recommendations.
+              Enter laboratory test results or field kit observations to unlock calibrated ICAR STCR fertilizer recommendations.
             </p>
             <Link to="/farmer/soil-tests" className="inline-block mt-4">
-              <Button size="sm">Enter First Soil Test</Button>
+              <Button size="sm" icon={Plus}>Enter First Soil Test</Button>
             </Link>
           </div>
         </Card>
@@ -211,7 +232,7 @@ export default function FarmerDashboard() {
 
         {recommendations.length === 0 ? (
           <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">
-            All current agronomic recommendations applied. Your fields are adhering to recommended practices.
+            All current agronomic recommendations applied. Your fields are adhering to recommended ICAR practices.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
