@@ -1,0 +1,15 @@
+{
+  "name": "smart-agriculture-crop-system",
+  "version": "1.0.0",
+  "description": "Smart Agriculture Crop & Soil Monitoring System - Production MERN Platform",
+  "scripts": {
+    "start": "node backend/server.js",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+    "seed": "cd backend && npm run seed",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": ["smart-agriculture", "soil-monitoring", "crop-management", "mern", "icar"],
+  "author": "Smart Agriculture Team",
+  "license": "ISC"
+}
