@@ -312,6 +312,82 @@ $$\text{Volume (Liters)} = \text{Gross Depth (mm)} \times \text{Cultivated Area 
 
 ---
 
+## 🚀 Production Deployment & Cloud Hosting Guide
+
+### Recommended Platforms
+
+| Layer | Recommended Platforms | Tier | Notes |
+|---|---|:---:|---|
+| **Frontend** | **Vercel** / **Netlify** | Free | Single-command deployment from GitHub with instant CDN global edge caching. |
+| **Backend API** | **Render** / **Railway** | Free / Starter | Native Node.js 20+ runtime with automatic HTTPS, health checks, and zero-downtime deploys. |
+| **Database** | **MongoDB Atlas** | Free (M0 Shared) | Managed cloud cluster with automated daily backups, IP allowlisting, and SSL encryption. |
+
+---
+
+### Step 1: Database Setup (MongoDB Atlas)
+1. Create a free account at [mongodb.com/atlas](https://www.mongodb.com/atlas).
+2. Provision a free **M0 cluster** (select your nearest region, e.g. `ap-south-1` Mumbai).
+3. Under **Database Access**, create a database user and copy the secure password.
+4. Under **Network Access**, add `0.0.0.0/0` (allow access from anywhere) or restrict to your backend hosting provider's egress IPs.
+5. Under **Clusters > Connect > Drivers**, copy the connection string:
+   ```env
+   mongodb+srv://<username>:<password>@cluster0.abcde.mongodb.net/smart_agriculture?retryWrites=true&w=majority
+   ```
+
+---
+
+### Step 2: Backend API Deployment (e.g. Render / Railway)
+1. Link your GitHub repository to your Render / Railway dashboard.
+2. Select **Web Service** with:
+   - **Root Directory**: `backend` (or build from root using `npm start`)
+   - **Environment**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `node server.js`
+3. Configure Environment Variables in the provider dashboard:
+   ```env
+   NODE_ENV=production
+   PORT=5000
+   MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.abcde.mongodb.net/smart_agriculture?retryWrites=true&w=majority
+   JWT_SECRET=generate_a_64_character_random_hex_string_here
+   JWT_EXPIRES_IN=7d
+   CLIENT_URL=https://your-frontend-app.vercel.app
+   OPEN_METEO_BASE_URL=https://api.open-meteo.com/v1/forecast
+   ```
+4. Deploy and note your live backend URL (e.g., `https://smart-agri-api.onrender.com`).
+
+---
+
+### Step 3: Frontend Deployment (e.g. Vercel / Netlify)
+1. Connect your GitHub repository to Vercel or Netlify.
+2. Configure build settings:
+   - **Framework Preset**: `Vite`
+   - **Root Directory**: `frontend`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Configure Environment Variable:
+   ```env
+   VITE_API_URL=https://smart-agri-api.onrender.com/api/v1
+   ```
+4. Deploy and open your live frontend domain (e.g. `https://smart-agri.vercel.app`).
+5. Update `CLIENT_URL` in your backend environment variables to match your exact live frontend domain for CORS authorization.
+
+---
+
+### Step 4: GitHub Repository Publication Checklist
+
+1. **Verify `.gitignore` is in place** (ensures `node_modules/`, `.env`, and local builds are never committed).
+2. **Push to your GitHub repository**:
+   ```bash
+   # Add remote origin if not already linked
+   git remote add origin https://github.com/your-username/smart-agriculture-system.git
+
+   # Push to main branch
+   git branch -M main
+   git push -u origin main
+   ```
+
+---
+
 ## 🔒 Security & Quality Assurance
 
 - **JWT Auth with Role Verification**: Access tokens with expiration and bcrypt (10 rounds) password hashing.

@@ -23,8 +23,12 @@ app.use(helmet({
 }));
 
 // CORS Configuration
+const clientUrls = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map(u => u.trim());
+
 const allowedOrigins = [
-  process.env.CLIENT_URL || 'http://localhost:5173',
+  ...clientUrls,
   'http://localhost:3000',
   'http://127.0.0.1:5173'
 ];
