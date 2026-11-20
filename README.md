@@ -240,6 +240,53 @@ $$\text{Volume (Liters)} = \text{Gross Depth (mm)} \times \text{Cultivated Area 
 - `PUT /officer/verify-soil/:soilTestId` - Certify laboratory soil test
 - `GET /officer/consultations` - Inquiries from supervised farmers
 - `POST /officer/consultations/:id/reply` - Send prescription and advice
+- `GET /officer/heatmap` - Regional geospatial problem heatmap with clustered severity alerts
+- `POST /officer/heatmap/incident` - Broadcast community pest or drought alert
+- `GET /officer/service-requests` - Institutional doorstep extension tickets registry
+- `POST /officer/service-requests` - Submit soil test or damage survey request
+- `PUT /officer/service-requests/:id` - Officer resolution notes & diagnosis update
+
+### Advanced Agricultural Intelligence & Economics
+- `POST /simulations/run` - Real-time What-If cultivation scenario simulation
+- `POST /simulations` - Save scenario to Farm Digital Twin
+- `GET /simulations/plot/:plotId` - List saved plot simulations
+- `GET /simulations/meta` - Crop profiles and irrigation application efficiencies
+- `GET /market/prices` - Real-time APMC Mandi benchmark prices (Agmarknet feed)
+- `GET /market/meta` - Distinct commodities, states, and APMC markets
+- `GET /market/economics/summary/:farmId` - Farm Cost of Cultivation & break-even realization
+- `GET /market/expenses/farm/:farmId` - Farm input expense ledger
+- `POST /market/expenses` - Log fertilizer, seed, or labor expenditure
+- `GET /crops/suitability` - ICAR multi-factor crop decision matrix
+- `POST /harvest/batches` - Register harvest batch & generate Produce Passport
+- `GET /harvest/passport/:slug` - **Public** verifiable QR produce passport credential
+
+---
+
+## 🏆 National Hackathon Intelligence Innovations
+
+### 1. 🔮 Farm Digital Twin & What-If Simulation Engine
+- Interactive scenario modeling before planting: e.g. "Wheat to Mustard under Drip Irrigation".
+- Computes volumetric water savings (liters), electricity/diesel pumping savings (₹), and net profit gain.
+- Scientific citations: ICAR IARI package of practices, FAO 56, and Central Ground Water Board benchmarks.
+
+### 2. 📊 Farm-to-Market Economics & Mandi Intelligence
+- Live Agmarknet APMC Mandi price ticker across Punjab, Karnataka, UP, and Maharashtra.
+- Full Cost of Cultivation accounting (Seeds, Fertilizer, Irrigation, Labor, Tractor Hire).
+- Dynamic Break-Even selling rate and interactive freight net in-hand realization calculator.
+
+### 3. 🛡️ Verifiable Digital Produce Passport (QR Traceability)
+- Post-harvest batch recording generating a unique, public, mobile-verifiable QR code (`/passport/:slug`).
+- Certifies farm origin coordinates, harvest date, laboratory soil health score, and FSSAI chemical residue safety compliance.
+
+### 4. 🎙️ Multilingual Vernacular Voice Farm Copilot
+- Client-side zero-dependency Web Speech integration supporting **Kannada (`kn-IN`), Hindi (`hi-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), and English (`en-IN`)**.
+- Natural language voice answers for soil fertility, irrigation timing, mandi rates, and crop comparisons with spoken vernacular feedback.
+
+### 5. 🛰️ Regional Geospatial Problem Heatmap & Service Requests
+- Clustered Leaflet map displaying active pest outbreaks, water stress zones, and soil degradation pockets.
+- Doorstep extension request workflow enabling farmers to book soil sample pickups or disaster damage surveys.
+
+---
 
 ### Central Administration
 - `GET /admin/dashboard-stats` - Real database aggregates & telemetry
