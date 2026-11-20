@@ -21,7 +21,8 @@ import {
   Layers,
   TrendingUp,
   QrCode,
-  ShieldAlert
+  ShieldAlert,
+  FileText
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -43,12 +44,14 @@ export default function Sidebar({ isOpen, onClose }) {
     { to: '/farmer/weather', label: 'Weather Forecast', icon: CloudSun },
     { to: '/farmer/reports', label: 'Reports & Export', icon: FileSpreadsheet },
     { to: '/officer/regional-heatmap', label: 'Regional Heatmap', icon: ShieldAlert },
+    { to: '/farmer/service-requests', label: 'Service Requests', icon: FileText },
     { to: '/officer/consultations', label: 'Officer Advisory', icon: MessageSquare }
   ];
 
   const officerNav = [
     { to: '/officer/dashboard', label: 'Officer Dashboard', icon: LayoutDashboard },
     { to: '/officer/regional-heatmap', label: 'Regional Problem Heatmap', icon: ShieldAlert },
+    { to: '/farmer/service-requests', label: 'Service Tickets', icon: FileText },
     { to: '/officer/farms', label: 'Assigned Farms', icon: MapPin },
     { to: '/officer/soil-reviews', label: 'Review Soil Tests', icon: FlaskConical },
     { to: '/officer/health-reviews', label: 'Diagnose Crop Issues', icon: HeartPulse },

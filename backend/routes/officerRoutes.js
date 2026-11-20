@@ -8,7 +8,10 @@ const {
   createConsultation,
   replyConsultation,
   getRegionalHeatmap,
-  reportIncident
+  reportIncident,
+  createServiceRequest,
+  getServiceRequests,
+  updateServiceRequest
 } = require('../controllers/officerController');
 const { protect } = require('../middleware/auth');
 const { authorize } = require('../middleware/roleCheck');
@@ -27,5 +30,11 @@ router.post('/consultations/:id/reply', protect, replyConsultation);
 // Regional Problem Heatmap (Accessible to both Farmers and Officers)
 router.get('/heatmap', protect, getRegionalHeatmap);
 router.post('/heatmap/incident', protect, reportIncident);
+
+// Institutional Service Requests (Soil Sample Collection, Disaster Survey)
+router.route('/service-requests')
+  .get(protect, getServiceRequests)
+  .post(protect, createServiceRequest);
+router.put('/service-requests/:id', protect, updateServiceRequest);
 
 module.exports = router;

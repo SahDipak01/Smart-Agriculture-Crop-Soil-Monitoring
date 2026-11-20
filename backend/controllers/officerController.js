@@ -291,6 +291,139 @@ const reportIncident = async (req, res, next) => {
   }
 };
 
+/**
+ * Service Request: Create Request (Farmer)
+ */
+const createServiceRequest = async (req, res, next) => {
+  try {
+    const crypto = require('crypto');
+    const ServiceRequest = require('../models/ServiceRequest');
+    const Farm = require('../models/Farm');
+    const Notification = require('../models/Notification');
+
+    const {
+      farmId,
+      plotId,
+      requestType,
+      title,
+      description,
+      preferredVisitDate,
+      priority = 'NORMAL'
+    } = req.body;
+
+    const farm = await Farm.findById(farmId);
+    if (!farm) return errorResponse(res, 'Farm not found', 404);
+
+    const year = new Date().getFullYear();
+    const hex = crypto.randomBytes(2).toString('hex').toUpperCase();
+    const ticketNumber = `SR-${year}-${hex}`;
+
+    // Look for assigned officer
+    let officerId = farm.assignedOfficer || null;
+    if (!officerId) {
+      const officer = await User.findOne({ role: 'AGRICULTURAL_OFFICER', status: 'ACTIVE' });
+      if (officer) officerId = officer._id;
+    }
+
+    const request = await ServiceRequest.create({
+      ticketNumber,
+      farmer: req.user._id,
+      farm: farmId,
+      plot: plotId || null,
+      assignedOfficer: officerId,
+      requestType,
+      title,
+      description,
+      preferredVisitDate: preferredVisitDate || new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+      priority,
+      status: officerId ? 'ASSIGNED' : 'SUBMITTED'
+    });
+
+    if (officerId) {
+      await Notification.create({
+        recipient: officerId,
+        title: `New Service Request: ${ticketNumber}`,
+        message: `${req.user.name} requested ${requestType.replace(/_/g, ' ')} for ${farm.name}.`,
+        type: 'OFFICER_REVIEW',
+        priority: priority === 'CRITICAL_DISASTER' ? 'URGENT' : 'INFO'
+      });
+    }
+
+    return successResponse(res, request, 'Agricultural service request dispatched successfully', 201);
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * Service Request: List Requests (Farmer / Officer)
+ */
+const getServiceRequests = async (req, res, next) => {
+  try {
+    const ServiceRequest = require('../models/ServiceRequest');
+    const filter = {};
+
+    if (req.user.role === 'FARMER') {
+      filter.farmer = req.user._id;
+    } else if (req.user.role === 'AGRICULTURAL_OFFICER') {
+      filter.$or = [
+        { assignedOfficer: req.user._id },
+        { status: 'SUBMITTED' }
+      ];
+    }
+
+    const requests = await ServiceRequest.find(filter)
+      .populate('farmer', 'name email phone')
+      .populate('farm', 'name location primarySoilType')
+      .populate('plot', 'plotName plotIdentifier area')
+      .populate('assignedOfficer', 'name email')
+      .sort({ createdAt: -1 });
+
+    return successResponse(res, requests, 'Service requests retrieved successfully');
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * Service Request: Update & Resolve (Officer)
+ */
+const updateServiceRequest = async (req, res, next) => {
+  try {
+    const ServiceRequest = require('../models/ServiceRequest');
+    const Notification = require('../models/Notification');
+    const { status, officerNotes } = req.body;
+
+    const request = await ServiceRequest.findById(req.params.id)
+      .populate('farmer')
+      .populate('farm');
+
+    if (!request) return errorResponse(res, 'Service request not found', 404);
+
+    if (status) request.status = status;
+    if (officerNotes) request.officerNotes = officerNotes;
+    if (status === 'RESOLVED') request.resolutionDate = new Date();
+    if (!request.assignedOfficer && req.user.role === 'AGRICULTURAL_OFFICER') {
+      request.assignedOfficer = req.user._id;
+    }
+
+    await request.save();
+
+    // Notify farmer of update
+    await Notification.create({
+      recipient: request.farmer._id,
+      title: `Service Request Update: ${request.ticketNumber}`,
+      message: `Your request status is now ${request.status}. Officer Notes: ${officerNotes || 'In review.'}`,
+      type: 'OFFICER_REVIEW',
+      priority: 'INFO'
+    });
+
+    return successResponse(res, request, 'Service request updated successfully');
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getAssignedFarms,
   getPendingReviews,
@@ -299,5 +432,9 @@ module.exports = {
   createConsultation,
   replyConsultation,
   getRegionalHeatmap,
-  reportIncident
+  reportIncident,
+  createServiceRequest,
+  getServiceRequests,
+  updateServiceRequest
+};
 };
