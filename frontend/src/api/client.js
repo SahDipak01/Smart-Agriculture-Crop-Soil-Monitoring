@@ -29,7 +29,7 @@ api.interceptors.response.use(
       if (!isAuthCheck) {
         localStorage.removeItem('agri_token');
         localStorage.removeItem('agri_user');
-        window.location.href = '/login?session_expired=true';
+        window.location.href = `${import.meta.env.BASE_URL}login?session_expired=true`;
       }
     }
     return Promise.reject(error);
