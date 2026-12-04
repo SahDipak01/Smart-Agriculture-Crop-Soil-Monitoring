@@ -17,6 +17,9 @@ const errorHandler = require('./middleware/errorHandler');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust reverse proxy headers (required for Railway, Render, etc. with express-rate-limit)
+app.set('trust proxy', 1);
+
 // Security Middleware
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' }
@@ -25,7 +28,8 @@ app.use(helmet({
 // CORS Configuration
 const clientUrls = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map(u => u.trim());
+  .map(u => u.trim().replace(/\/$/, ''))
+  .filter(Boolean);
 
 const allowedOrigins = [
   ...clientUrls,
@@ -36,7 +40,8 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV === 'development') {
+      const normalizedOrigin = origin ? origin.replace(/\/$/, '') : origin;
+      if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin) || process.env.NODE_ENV === 'development') {
         callback(null, true);
       } else {
         callback(new Error('Blocked by CORS policy'));
@@ -118,7 +123,7 @@ const startServer = async () => {
       }
     }
 
-    const server = app.listen(PORT, () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
       console.log(`=======================================================`);
       console.log(` 🌱 Smart Agriculture Backend Server Running`);
       console.log(` 📡 Port: ${PORT} | Mode: ${process.env.NODE_ENV || 'development'}`);
