@@ -1,5 +1,9 @@
 # 🌱 Smart Agriculture Crop & Soil Monitoring System
 
+> **Live Application:** https://frontend-web-production-2a457359.up.railway.app  
+> **Live Backend API Health:** https://backend-api-production-010043c7.up.railway.app/api/v1/health  
+> **GitHub Repository:** https://github.com/SahDipak01/Smart-Agriculture-Crop-Soil-Monitoring
+
 A scalable, reliable, and real-world agricultural technology platform built on the **MERN Stack** (MongoDB, Express.js, React.js, Node.js) with Tailwind CSS, Leaflet OpenStreetMap GIS, and Recharts.
 
 Designed strictly in accordance with **ICAR (Indian Council of Agricultural Research)** Soil Health Card standards, **FAO (Food and Agriculture Organization)** irrigation protocols, and the **Fertilizer Control Order (FCO, 1985)**.
