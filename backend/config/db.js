@@ -10,9 +10,10 @@ const connectDB = async () => {
   if (!forceInMemory) {
     try {
       console.log(`[DB] Attempting connection to MongoDB at: ${uri.replace(/\/\/.*@/, '//***@')}`);
+      const isProd = process.env.NODE_ENV === 'production';
       const conn = await mongoose.connect(uri, {
-        serverSelectionTimeoutMS: 3000,
-        connectTimeoutMS: 3000
+        serverSelectionTimeoutMS: isProd ? 15000 : 3000,
+        connectTimeoutMS: isProd ? 15000 : 3000
       });
       console.log(`[DB] Successfully connected to MongoDB: ${conn.connection.host}/${conn.connection.name}`);
       isInMemory = false;
